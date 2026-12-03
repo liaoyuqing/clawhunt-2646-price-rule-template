@@ -1,0 +1,13 @@
+# command : C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe tools/reverse_check.py
+# cwd     : C:/tmp/v2646
+# label   : reverse control
+# exit    : 0
+[reverse] header-14-columns -> checker exit=1 expect_fail=True (第 9 列表头由「物业费（元·平方米·月）」改成了「物业费」)
+[reverse] header-14-columns -> pytest exit=1 expect_fail=True
+[reverse] sample-rows-12 -> checker exit=1 expect_fail=True (删除了第 12 行示例（示例行数由 12 降到 11，且丢失 1 种产品类型）)
+[reverse] sample-rows-12 -> pytest exit=1 expect_fail=True
+[reverse] coefficient-values -> checker exit=1 expect_fail=True (年付系数由 0.93 改成 0.88)
+[reverse] coefficient-values -> pytest exit=1 expect_fail=True
+[reverse] restored original -> checker exit=0 expect_pass=True
+REVERSE_RESULT=PASS broken_cases=3 restored=PASS
+SUMMARY exit_code=0 last_line=REVERSE_RESULT=PASS broken_cases=3 restored=PASS
