@@ -1,0 +1,61 @@
+# command : git -c credential.helper= clone --depth 1 https://github.com/liaoyuqing/clawhunt-2646-price-rule-template.git C:\tmp\v2646-anon
+# cwd     : C:/tmp/v2646-anon (anonymous clone of the public repo)
+# note    : 本段为「公开仓库匿名克隆后复跑」的真实输出
+
+=== python tools/check_workbook.py ===
+PASS  sheet names == [Ŀ¼��, ϵ����]
+PASS  catalog header 14 columns verbatim
+PASS  catalog header has no 15th column
+PASS  three list data validations present
+PASS  list validation on column C with exact options
+PASS  list validation on column E with exact options
+PASS  list validation on column M with exact options
+PASS  four decimal range validations present
+PASS  range validation on column F greaterThan 0
+PASS  range validation on column H greaterThanOrEqual 1
+PASS  range validation on column I greaterThanOrEqual 0
+PASS  range validation on column J greaterThanOrEqual 0
+PASS  two custom validations present (date order + cents)
+PASS  date order custom validation present
+PASS  cents consistency custom validation present
+PASS  conditional formatting for date order present
+PASS  sample rows == 12
+PASS  all 6 product types covered
+PASS  each product type has exactly 2 rows
+PASS  catalog cents integer equals yuan * 100
+PASS  coefficient sheet rows == 6
+PASS  payment coefficient �¸� == 1.00
+PASS  payment coefficient ���� == 0.98
+PASS  payment coefficient ���긶 == 0.96
+PASS  payment coefficient �긶 == 0.93
+PASS  long term coefficient 12 == 0.95
+PASS  long term coefficient 24 == 0.92
+PASS  sample rows pass business rule validation
+PASS  no active-interval conflict in sample rows
+PASS  rule ids start at PR-001 and are unique
+PASS  all sample sites are fictional (ʾ��վ suffix)
+CHECKS_TOTAL=31 FAILURES=0
+RESULT=PASS
+
+
+=== python -m pytest tests -q ===
+....................................                                     [100%]
+36 passed in 1.06s
+
+
+=== python tools/build_xlsx.py ===
+WROTE C:\tmp\v2646-anon\price_rule_template.xlsx bytes=8828
+
+
+=== python tools/reverse_check.py ===
+[reverse] header-14-columns -> checker exit=1 expect_fail=True (�� 9 �б�ͷ�ɡ���ҵ�ѣ�Ԫ��ƽ���ס��£����ĳ��ˡ���ҵ�ѡ�)
+[reverse] header-14-columns -> pytest exit=1 expect_fail=True
+[reverse] sample-rows-12 -> checker exit=1 expect_fail=True (ɾ���˵� 12 ��ʾ����ʾ�������� 12 ���� 11���Ҷ�ʧ 1 �ֲ�Ʒ���ͣ�)
+[reverse] sample-rows-12 -> pytest exit=1 expect_fail=True
+[reverse] coefficient-values -> checker exit=1 expect_fail=True (�긶ϵ���� 0.93 �ĳ� 0.88)
+[reverse] coefficient-values -> pytest exit=1 expect_fail=True
+[reverse] restored original -> checker exit=0 expect_pass=True
+REVERSE_RESULT=PASS broken_cases=3 restored=PASS
+
+
+SUMMARY exit_code=0 last_line=REVERSE_RESULT=PASS broken_cases=3 restored=PASS

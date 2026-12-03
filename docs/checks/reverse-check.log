@@ -11,3 +11,13 @@
 [reverse] restored original -> checker exit=0 expect_pass=True
 REVERSE_RESULT=PASS broken_cases=3 restored=PASS
 SUMMARY exit_code=0 last_line=REVERSE_RESULT=PASS broken_cases=3 restored=PASS
+
+===== CLEAN CLONE VERIFICATION (anonymous clone of public repo) =====
+[reverse] header-14-columns -> checker exit=1 expect_fail=True (�� 9 �б�ͷ�ɡ���ҵ�ѣ�Ԫ��ƽ���ס��£����ĳ��ˡ���ҵ�ѡ�)
+[reverse] header-14-columns -> pytest exit=1 expect_fail=True
+[reverse] sample-rows-12 -> checker exit=1 expect_fail=True (ɾ���˵� 12 ��ʾ����ʾ�������� 12 ���� 11���Ҷ�ʧ 1 �ֲ�Ʒ���ͣ�)
+[reverse] sample-rows-12 -> pytest exit=1 expect_fail=True
+[reverse] coefficient-values -> checker exit=1 expect_fail=True (�긶ϵ���� 0.93 �ĳ� 0.88)
+[reverse] coefficient-values -> pytest exit=1 expect_fail=True
+[reverse] restored original -> checker exit=0 expect_pass=True
+REVERSE_RESULT=PASS broken_cases=3 restored=PASS
