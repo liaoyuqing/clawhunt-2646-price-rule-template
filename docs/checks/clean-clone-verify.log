@@ -1,9 +1,10 @@
-# command : git -c credential.helper= clone --depth 1 https://github.com/liaoyuqing/clawhunt-2646-price-rule-template.git C:\tmp\v2646-anon
-# cwd     : C:/tmp/v2646-anon (anonymous clone of the public repo)
-# note    : 本段为「公开仓库匿名克隆后复跑」的真实输出
+# command : git -c credential.helper= clone --depth 1 https://github.com/liaoyuqing/clawhunt-2646-price-rule-template.git C:\tmp\v2646-anon3
+# cwd     : C:/tmp/v2646-anon3
+# commit  : 3fe2d55c244b6733838176517eef6eb55078d3ce (匿名克隆到的远端 main)
+# note    : 本文件是「公开仓库匿名克隆后复跑 4 条命令」的真实输出；后续提交只改动本文件本身，其余内容与本次克隆一致。
 
 === python tools/check_workbook.py ===
-PASS  sheet names == [Ŀ¼��, ϵ����]
+PASS  sheet names == [目录价, 系数表]
 PASS  catalog header 14 columns verbatim
 PASS  catalog header has no 15th column
 PASS  three list data validations present
@@ -24,35 +25,35 @@ PASS  all 6 product types covered
 PASS  each product type has exactly 2 rows
 PASS  catalog cents integer equals yuan * 100
 PASS  coefficient sheet rows == 6
-PASS  payment coefficient �¸� == 1.00
-PASS  payment coefficient ���� == 0.98
-PASS  payment coefficient ���긶 == 0.96
-PASS  payment coefficient �긶 == 0.93
+PASS  payment coefficient 月付 == 1.00
+PASS  payment coefficient 季付 == 0.98
+PASS  payment coefficient 半年付 == 0.96
+PASS  payment coefficient 年付 == 0.93
 PASS  long term coefficient 12 == 0.95
 PASS  long term coefficient 24 == 0.92
 PASS  sample rows pass business rule validation
 PASS  no active-interval conflict in sample rows
 PASS  rule ids start at PR-001 and are unique
-PASS  all sample sites are fictional (ʾ��վ suffix)
+PASS  all sample sites are fictional (示例站 suffix)
 CHECKS_TOTAL=31 FAILURES=0
 RESULT=PASS
 
 
 === python -m pytest tests -q ===
 ....................................                                     [100%]
-36 passed in 1.06s
+36 passed in 0.94s
 
 
 === python tools/build_xlsx.py ===
-WROTE C:\tmp\v2646-anon\price_rule_template.xlsx bytes=8828
+WROTE C:\tmp\v2646-anon3\price_rule_template.xlsx bytes=8828
 
 
 === python tools/reverse_check.py ===
-[reverse] header-14-columns -> checker exit=1 expect_fail=True (�� 9 �б�ͷ�ɡ���ҵ�ѣ�Ԫ��ƽ���ס��£����ĳ��ˡ���ҵ�ѡ�)
+[reverse] header-14-columns -> checker exit=1 expect_fail=True (第 9 列表头由「物业费（元·平方米·月）」改成了「物业费」)
 [reverse] header-14-columns -> pytest exit=1 expect_fail=True
-[reverse] sample-rows-12 -> checker exit=1 expect_fail=True (ɾ���˵� 12 ��ʾ����ʾ�������� 12 ���� 11���Ҷ�ʧ 1 �ֲ�Ʒ���ͣ�)
+[reverse] sample-rows-12 -> checker exit=1 expect_fail=True (删除了第 12 行示例（示例行数由 12 降到 11，且丢失 1 种产品类型）)
 [reverse] sample-rows-12 -> pytest exit=1 expect_fail=True
-[reverse] coefficient-values -> checker exit=1 expect_fail=True (�긶ϵ���� 0.93 �ĳ� 0.88)
+[reverse] coefficient-values -> checker exit=1 expect_fail=True (年付系数由 0.93 改成 0.88)
 [reverse] coefficient-values -> pytest exit=1 expect_fail=True
 [reverse] restored original -> checker exit=0 expect_pass=True
 REVERSE_RESULT=PASS broken_cases=3 restored=PASS
