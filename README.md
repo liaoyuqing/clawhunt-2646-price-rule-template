@@ -39,7 +39,7 @@ python tools/reverse_check.py     # 反向对照；末行 REVERSE_RESULT=PASS
 python tools/record_checks.py     # 把上面 4 条命令的真实输出落盘到 docs/checks/
 ```
 
-预期输出（本次实测快照，实际以你本机运行结果为准）：
+预期输出（本次实测快照；耗时随机器不同会变化，以 `docs/checks/` 里的证据日志为准）：
 
 ```
 python tools/check_workbook.py
@@ -49,7 +49,7 @@ RESULT=PASS
 
 python -m pytest tests -q
   ....................................                                  [100%]
-  36 passed in 1.21s
+  36 passed
 
 python tools/reverse_check.py
   [reverse] header-14-columns   -> checker exit=1 expect_fail=True

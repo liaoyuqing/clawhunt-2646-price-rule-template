@@ -187,4 +187,4 @@ python tools/reverse_check.py     # 反向对照：改坏必须变红
 ```
 
 证据日志见 `docs/checks/`：`build-xlsx.log`、`check-workbook.log`、`pytest-full.log`、
-`reverse-check.log`、`workbook-dump.log`。
+`reverse-check.log`、`workbook-dump.log`、`clean-clone-verify.log`（公开仓库匿名克隆后复跑 4 条命令）。
